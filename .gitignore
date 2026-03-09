@@ -1,0 +1,6 @@
+.env
+CLAUDE.md
+.claude/
+raw/
+.venv/
+.idea/

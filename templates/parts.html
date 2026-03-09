@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title_suffix %} — {{ vin }} — Запчасти{% endblock %}
+
+{% block breadcrumbs %}
+<span class="sep">→</span> <a href="/vin/{{ vin }}">{{ vin }}</a>
+<span class="sep">→</span> <a href="/vin/{{ vin }}/groups">Группы</a>
+<span class="sep">→</span> <a href="/vin/{{ vin }}/groups/{{ main_gr }}">Группа {{ main_gr }}</a>
+<span class="sep">→</span> <span>{{ sub_gr_id }}</span>
+{% endblock %}
+
+{% block content %}
+<h1>Запчасти</h1>
+
+{% if image_url %}
+<div class="part-image">
+    <img src="{{ image_url }}" alt="Схема узла">
+</div>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Поз.</th>
+            <th>Артикул</th>
+            <th>Описание</th>
+            <th>Доп. инфо</th>
+            <th>Кол-во</th>
+            <th>PR-условие</th>
+            <th>Совм.</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in parts %}
+        <tr class="{{ 'compatible' if p.compatible else '' }}">
+            <td>{{ p.position }}</td>
+            <td><code>{{ p.part_number }}</code></td>
+            <td>{{ p.description }}</td>
+            <td>{{ p.size }}</td>
+            <td>{{ p.quantity }}</td>
+            <td>{{ p.pr_condition }}</td>
+            <td>{{ "✓" if p.compatible else "" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

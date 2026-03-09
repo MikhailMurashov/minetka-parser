@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title_suffix %} — {{ vin }} — Группа {{ main_gr }}{% endblock %}
+
+{% block breadcrumbs %}
+<span class="sep">→</span> <a href="/vin/{{ vin }}">{{ vin }}</a>
+<span class="sep">→</span> <a href="/vin/{{ vin }}/groups">Группы</a>
+<span class="sep">→</span> <span>Группа {{ main_gr }}</span>
+{% endblock %}
+
+{% block content %}
+<h1>Подгруппы — группа {{ main_gr }}</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Код</th>
+            <th>Название</th>
+            <th>Объём</th>
+            <th>Двигатель</th>
+            <th>Совм.</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sg in sub_groups %}
+        <tr class="{{ 'compatible' if sg.compatible else '' }}">
+            <td><code>{{ sg.code }}</code></td>
+            <td><a href="/vin/{{ vin }}/groups/{{ main_gr }}/{{ sg.sub_gr_id }}">{{ sg.name }}</a></td>
+            <td>{{ sg.size }}</td>
+            <td>{{ sg.engine }}</td>
+            <td>{{ "✓" if sg.compatible else "" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

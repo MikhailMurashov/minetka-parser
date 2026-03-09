@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>MinETKA</h1>
+<p>Поиск запчастей по VIN</p>
+<form action="/" method="get" id="vin-form">
+    <input type="text" name="vin" placeholder="Введите VIN" maxlength="17" required autofocus>
+    <button type="submit">Найти</button>
+</form>
+<script>
+document.getElementById('vin-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var vin = this.querySelector('input[name="vin"]').value.trim().toUpperCase();
+    if (vin) window.location.href = '/vin/' + vin;
+});
+</script>
+{% endblock %}

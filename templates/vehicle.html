@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title_suffix %} — {{ vin }}{% endblock %}
+
+{% block breadcrumbs %}
+<span class="sep">→</span> <span>{{ vin }}</span>
+{% endblock %}
+
+{% block content %}
+<h1>{{ vin }}</h1>
+
+<div class="actions">
+    <a href="/vin/{{ vin }}/groups" class="btn">Каталог запчастей →</a>
+</div>
+
+<h2>Информация об автомобиле</h2>
+<table>
+    <thead>
+        <tr><th>Параметр</th><th>Значение</th></tr>
+    </thead>
+    <tbody>
+        {% for item in vehicle_info %}
+        <tr>
+            <td>{{ item.label }}</td>
+            <td>{{ item.value }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>PR-коды ({{ pr_codes|length }})</h2>
+<table>
+    <thead>
+        <tr><th>Категория</th><th>Код</th><th>Описание</th></tr>
+    </thead>
+    <tbody>
+        {% for pr in pr_codes %}
+        <tr>
+            <td>{{ pr.label }}</td>
+            <td><code>{{ pr.code }}</code></td>
+            <td>{{ pr.description }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
