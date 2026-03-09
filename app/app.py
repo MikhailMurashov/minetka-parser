@@ -1,6 +1,7 @@
 """MinETKA — веб-клон SuperETKA. FastAPI + Jinja2."""
 
 import os
+import re
 from urllib.parse import quote
 
 from dotenv import load_dotenv
@@ -58,6 +59,11 @@ async def main_groups(request: Request, vin: str):
 async def sub_groups(request: Request, vin: str, main_gr: str):
     """Подгруппы."""
     subs = client.get_sub_groups(vin, main_gr)
+    vehicle_pr_codes = client.get_vehicle_pr_codes(vin)
+
+    for sg in subs:
+        sg["compat_class"] = check_compatibility(sg["engine"], sg["compatible"], vehicle_pr_codes)
+
     return templates.TemplateResponse("sub_groups.html", {
         "request": request,
         "vin": vin,
@@ -66,10 +72,43 @@ async def sub_groups(request: Request, vin: str, main_gr: str):
     })
 
 
+def check_compatibility(pr_condition: str, api_compatible: bool, vehicle_pr_codes: set[str]) -> str:
+    """Возвращает CSS-класс совместимости: 'compatible', 'api-compatible', или ''."""
+
+    # Ищем PR-коды после "PR:" до конца строки
+    # Формат: "PR:0N4+1JA, 1JC,1JD" → (0N4 AND 1JA) OR 1JC OR 1JD
+    # Запятая = OR (альтернативы), плюс = AND (все обязательны)
+    pr_match = re.search(r"PR:(.+)$", pr_condition)
+
+    if pr_match:
+        alternatives = re.split(r",\s*", pr_match.group(1).strip())
+        any_match = any(
+            all(code in vehicle_pr_codes for code in alt.split("+"))
+            for alt in alternatives
+        )
+
+        if any_match:
+            return "compatible"
+        elif api_compatible:
+            return "api-compatible"
+        else:
+            return ""
+    else:
+        if api_compatible:
+            return "compatible"
+        return ""
+
+
 @app.get("/vin/{vin}/groups/{main_gr}/{sub_gr_id}", response_class=HTMLResponse)
 async def parts(request: Request, vin: str, main_gr: str, sub_gr_id: str):
     """Таблица запчастей."""
     data = client.get_parts(vin, main_gr, sub_gr_id)
+    vehicle_pr_codes = client.get_vehicle_pr_codes(vin)
+
+    # Добавляем CSS-класс совместимости к каждой запчасти
+    for part in data["parts"]:
+        part["compat_class"] = check_compatibility(part["pr_condition"], part["compatible"], vehicle_pr_codes)
+
     # Формируем proxy-URL для картинки
     image_proxy_url = None
     if data["image_url"]:

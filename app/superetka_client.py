@@ -24,6 +24,7 @@ class SuperETKAClient:
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": USER_AGENT})
         self._logged_in = False
+        self._vehicle_pr_cache: dict[str, set[str]] = {}
 
     def _ensure_session(self):
         """Lazy login: авторизуемся при первом запросе, переиспользуем сессию."""
@@ -101,6 +102,13 @@ class SuperETKAClient:
                     })
 
         return {"vehicle_info": vehicle_info, "pr_codes": pr_codes}
+
+    def get_vehicle_pr_codes(self, vin: str) -> set[str]:
+        """Возвращает set PR-кодов авто (с кешированием)."""
+        if vin not in self._vehicle_pr_cache:
+            data = self.get_vehicle_info(vin)
+            self._vehicle_pr_cache[vin] = {pc["code"] for pc in data["pr_codes"]}
+        return self._vehicle_pr_cache[vin]
 
     def get_main_groups(self, vin: str) -> list[dict]:
         """10 главных групп (0–9).

@@ -21,12 +21,12 @@
     </thead>
     <tbody>
         {% for sg in sub_groups %}
-        <tr class="{{ 'compatible' if sg.compatible else '' }}">
+        <tr class="{{ sg.compat_class }}">
             <td><code>{{ sg.code }}</code></td>
             <td><a href="/vin/{{ vin }}/groups/{{ main_gr }}/{{ sg.sub_gr_id }}"><span class="translatable">{{ sg.name }}</span></a></td>
             <td>{{ sg.size }}</td>
             <td>{{ sg.engine }}</td>
-            <td>{{ "✓" if sg.compatible else "" }}</td>
+            <td>{{ "✓" if sg.compat_class else "" }}</td>
         </tr>
         {% endfor %}
     </tbody>

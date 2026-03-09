@@ -281,6 +281,14 @@ tr.compatible:hover {
     background: #c8e6c9;
 }
 
+tr.api-compatible {
+    background: #fff9c4;
+}
+
+tr.api-compatible:hover {
+    background: #fff176;
+}
+
 code {
     background: #f0f0f0;
     padding: 2px 6px;

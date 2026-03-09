@@ -26,14 +26,14 @@
         </thead>
         <tbody>
             {% for p in parts %}
-            <tr class="{{ 'compatible' if p.compatible else '' }}">
+            <tr class="{{ p.compat_class }}">
                 <td>{{ p.position }}</td>
                 <td><code class="copyable" onclick="copyArticle(this)" title="Скопировать">{{ p.part_number }}</code></td>
                 <td><span class="translatable">{{ p.description }}</span></td>
                 <td>{{ p.size }}</td>
                 <td>{{ p.quantity }}</td>
                 <td>{{ p.pr_condition }}</td>
-                <td>{{ "✓" if p.compatible else "" }}</td>
+                <td>{{ "✓" if p.compat_class else "" }}</td>
             </tr>
             {% endfor %}
         </tbody>
