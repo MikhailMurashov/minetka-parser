@@ -83,7 +83,7 @@ header {
 }
 
 main {
-    max-width: 1200px;
+    max-width: 1600px;
     margin: 0 auto;
     padding: 24px;
 }
@@ -224,10 +224,25 @@ code {
     font-size: 16px;
 }
 
-/* Картинка узла */
+/* Макет запчастей: таблица + картинка */
+.parts-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.parts-layout table {
+    flex: 1;
+    min-width: 0;
+    max-width: 800px;
+}
+
 .part-image {
-    margin: 16px 0;
-    text-align: center;
+    position: sticky;
+    top: 24px;
+    flex: 1;
+    min-width: 400px;
+    max-width: 700px;
 }
 
 .part-image img {

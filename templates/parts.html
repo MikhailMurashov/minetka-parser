@@ -11,36 +11,37 @@
 {% block content %}
 <h1>Запчасти</h1>
 
-{% if image_url %}
-<div class="part-image">
-    <img src="{{ image_url }}" alt="Схема узла">
+<div class="parts-layout">
+    <table>
+        <thead>
+            <tr>
+                <th>Поз.</th>
+                <th>Артикул</th>
+                <th>Описание</th>
+                <th>Доп. инфо</th>
+                <th>Кол-во</th>
+                <th>PR-условие</th>
+                <th>Совм.</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in parts %}
+            <tr class="{{ 'compatible' if p.compatible else '' }}">
+                <td>{{ p.position }}</td>
+                <td><code>{{ p.part_number }}</code></td>
+                <td><span class="translatable">{{ p.description }}</span></td>
+                <td>{{ p.size }}</td>
+                <td>{{ p.quantity }}</td>
+                <td>{{ p.pr_condition }}</td>
+                <td>{{ "✓" if p.compatible else "" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if image_url %}
+    <div class="part-image">
+        <img src="{{ image_url }}" alt="Схема узла">
+    </div>
+    {% endif %}
 </div>
-{% endif %}
-
-<table>
-    <thead>
-        <tr>
-            <th>Поз.</th>
-            <th>Артикул</th>
-            <th>Описание</th>
-            <th>Доп. инфо</th>
-            <th>Кол-во</th>
-            <th>PR-условие</th>
-            <th>Совм.</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for p in parts %}
-        <tr class="{{ 'compatible' if p.compatible else '' }}">
-            <td>{{ p.position }}</td>
-            <td><code>{{ p.part_number }}</code></td>
-            <td><span class="translatable">{{ p.description }}</span></td>
-            <td>{{ p.size }}</td>
-            <td>{{ p.quantity }}</td>
-            <td>{{ p.pr_condition }}</td>
-            <td>{{ "✓" if p.compatible else "" }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
 {% endblock %}
