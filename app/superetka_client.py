@@ -5,7 +5,6 @@ import re
 import requests
 from bs4 import BeautifulSoup
 
-from translator import translate
 
 BASE_URL = "https://superetka.com"
 WAP_URL = f"{BASE_URL}/etka/wap.php"
@@ -96,9 +95,9 @@ class SuperETKAClient:
                 # PR-коды: label | code | description
                 if len(tds) >= 3:
                     pr_codes.append({
-                        "label": translate(tds[0].get_text(separator=" ", strip=True)),
+                        "label": tds[0].get_text(separator=" ", strip=True),
                         "code": tds[1].get_text(strip=True),
-                        "description": translate(tds[2].get_text(separator=" ", strip=True)),
+                        "description": tds[2].get_text(separator=" ", strip=True),
                     })
 
         return {"vehicle_info": vehicle_info, "pr_codes": pr_codes}
@@ -120,7 +119,7 @@ class SuperETKAClient:
             if match:
                 groups.append({
                     "number": match.group(1),
-                    "name": translate(match.group(2)),
+                    "name": match.group(2),
                 })
         return groups
 
@@ -167,7 +166,7 @@ class SuperETKAClient:
             sub_groups.append({
                 "code": code,
                 "sub_gr_id": sub_gr_id,
-                "name": translate(name),
+                "name": name,
                 "size": size,
                 "engine": engine,
                 "compatible": compatible,
@@ -229,7 +228,7 @@ class SuperETKAClient:
             parts.append({
                 "position": position,
                 "part_number": part_number,
-                "description": translate(description),
+                "description": description,
                 "size": size,
                 "quantity": quantity,
                 "pr_condition": pr_condition,

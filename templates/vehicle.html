@@ -20,7 +20,7 @@
     <tbody>
         {% for item in vehicle_info %}
         <tr>
-            <td>{{ item.label }}</td>
+            <td><span class="translatable">{{ item.label }}</span></td>
             <td>{{ item.value }}</td>
         </tr>
         {% endfor %}
@@ -35,9 +35,9 @@
     <tbody>
         {% for pr in pr_codes %}
         <tr>
-            <td>{{ pr.label }}</td>
+            <td><span class="translatable">{{ pr.label }}</span></td>
             <td><code>{{ pr.code }}</code></td>
-            <td>{{ pr.description }}</td>
+            <td><span class="translatable">{{ pr.description }}</span></td>
         </tr>
         {% endfor %}
     </tbody>

@@ -27,10 +27,37 @@ header {
     border: 1px solid #a0c4ff;
     border-radius: 4px;
     white-space: nowrap;
+    cursor: pointer;
+    background: none;
 }
 
 .header-btn:hover {
     background: rgba(160, 196, 255, 0.15);
+}
+
+#translate-toggle.active {
+    background: rgba(160, 196, 255, 0.25);
+}
+
+.translate-loader {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #a0c4ff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-left: 6px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.translatable.translated {
+    cursor: help;
+    border-bottom: 1px dotted #999;
 }
 
 .breadcrumbs {
