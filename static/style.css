@@ -244,6 +244,35 @@ tr:hover {
     background: #f9f9f9;
 }
 
+tr.compat-hidden {
+    display: none;
+}
+
+.table-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+}
+
+.compat-toggle-btn {
+    font-size: 13px;
+    padding: 5px 12px;
+    border: 1px solid #1a1a2e;
+    border-radius: 4px;
+    background: none;
+    color: #1a1a2e;
+    cursor: pointer;
+}
+
+.compat-toggle-btn:hover {
+    background: rgba(26, 26, 46, 0.08);
+}
+
+.compat-toggle-btn.active {
+    background: #1a1a2e;
+    color: #fff;
+}
+
 tr.compatible {
     background: #e8f5e9;
 }

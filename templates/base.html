@@ -90,6 +90,45 @@
             loadTranslation();
         }
     })();
+
+    // Логика кнопки «Скрыть несовместимые»
+    (function() {
+        var compatRows = document.querySelectorAll('tr.compatible');
+        if (compatRows.length === 0) return;
+
+        // Находим таблицу с совместимыми строками и вставляем кнопку перед ней
+        var table = compatRows[0].closest('table');
+        var btn = document.createElement('button');
+        btn.id = 'compat-toggle';
+        btn.className = 'compat-toggle-btn';
+        btn.textContent = 'Скрыть несовместимые';
+        btn.onclick = function() { toggleCompat(); };
+
+        var toolbar = document.createElement('div');
+        toolbar.className = 'table-toolbar';
+        toolbar.appendChild(btn);
+        table.parentNode.insertBefore(toolbar, table);
+
+        function applyCompat(hide) {
+            table.querySelectorAll('tbody tr').forEach(function(tr) {
+                if (!tr.classList.contains('compatible')) {
+                    tr.classList.toggle('compat-hidden', hide);
+                }
+            });
+            btn.textContent = hide ? 'Показать несовместимые' : 'Скрыть несовместимые';
+            btn.classList.toggle('active', hide);
+        }
+
+        window.toggleCompat = function() {
+            var isHidden = localStorage.getItem('hideIncompatible') === 'on';
+            localStorage.setItem('hideIncompatible', isHidden ? 'off' : 'on');
+            applyCompat(!isHidden);
+        };
+
+        if (localStorage.getItem('hideIncompatible') === 'on') {
+            applyCompat(true);
+        }
+    })();
     </script>
 </body>
 </html>
