@@ -1,6 +1,6 @@
 # MinETKA Parser
 
-Веб-клон каталога автозапчастей [SuperETKA](https://superetka.com). Парсит данные через WAP-интерфейс сайта и отображает их в удобном веб-интерфейсе.
+Веб-клон каталога автозапчастей [SuperETKA](https://superetka.com). Парсит данные через WAP-интерфейс сайта и отображает в собственном веб-интерфейсе с переводом названий запчастей на русский язык.
 
 ## Возможности
 
@@ -8,6 +8,7 @@
 - Просмотр информации об автомобиле и PR-кодов комплектации
 - Навигация по группам и подгруппам запчастей (10 главных групп → подгруппы → детали)
 - Просмотр таблицы запчастей с изображениями узлов
+- Перевод названий запчастей EN → RU (статический словарь + Google Translate)
 
 ## Требования
 
@@ -33,12 +34,13 @@ uv sync
 ```env
 SUPERETKA_EMAIL=your-email@example.com
 SUPERETKA_PASSWORD=your-password
+PRESET_VIN=                # (опционально) VIN по умолчанию для формы
 ```
 
 ## Запуск
 
 ```bash
-uv run python app.py
+uv run python app/app.py
 ```
 
 Сервер запустится на `http://localhost:8000`.
@@ -46,19 +48,22 @@ uv run python app.py
 ## Структура проекта
 
 ```
-├── app.py                 # FastAPI-приложение, маршруты и шаблоны
-├── superetka_client.py    # HTTP-клиент к WAP-интерфейсу SuperETKA
-├── main.py                # Точка входа (заглушка)
-├── templates/             # Jinja2-шаблоны
-│   ├── base.html
-│   ├── index.html         # Главная: форма ввода VIN
-│   ├── vehicle.html       # Инфо об авто + PR-коды
-│   ├── main_groups.html   # 10 главных групп
-│   ├── sub_groups.html    # Подгруппы
-│   └── parts.html         # Таблица запчастей
+├── app/                        # Основной пакет приложения
+│   ├── app.py                  # FastAPI-приложение, маршруты, Jinja2
+│   ├── superetka_client.py     # HTTP-клиент к WAP-интерфейсу SuperETKA
+│   └── translator/             # Переводчик EN → RU
+│       ├── translator.py       # Словарь + Google Translate + кеш
+│       └── static_dict.py      # Статический словарь переводов
+├── templates/                  # Jinja2-шаблоны
+│   ├── base.html               # Базовый layout
+│   ├── index.html              # Главная: форма ввода VIN
+│   ├── vehicle.html            # Инфо об авто + PR-коды
+│   ├── main_groups.html        # 10 главных групп
+│   ├── sub_groups.html         # Подгруппы
+│   └── parts.html              # Таблица запчастей
 ├── static/
 │   └── style.css
-├── api-map.md             # Карта API SuperETKA
+├── api-map.md                  # Карта API SuperETKA
 └── pyproject.toml
 ```
 
@@ -68,19 +73,5 @@ uv run python app.py
 - **Jinja2** — шаблонизатор
 - **requests** — HTTP-клиент
 - **BeautifulSoup4** — парсинг HTML
+- **deep-translator** — перевод названий запчастей (Google Translate)
 - **uvicorn** — ASGI-сервер
-
-
-
-
-
-
-# TODO
-
-2. Информация об автомобиле - Параметр - перевести
-3. PR-условие - непонятно что это
-4. логика совместимости (учесть пустое значение pr, учесть +), если от апи приходит совместимость, подсветить желтым
-5. копирование номера по клику
-6. картинка справа от таблицы со скроллом
-7. по умолчанию скрыть несовместимые детали, добавить кнопку показать все
-8. прогресс бар перевода страницы внизу справа ???
