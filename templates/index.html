@@ -6,7 +6,7 @@
 <h1>MinETKA</h1>
 <p>Поиск запчастей по VIN</p>
 <form action="/" method="get" id="vin-form">
-    <input type="text" name="vin" placeholder="Введите VIN" maxlength="17" required autofocus>
+    <input type="text" name="vin" placeholder="Введите VIN" maxlength="17" required autofocus value="{{ preset_vin }}">
     <button type="submit">Найти</button>
 </form>
 <script>

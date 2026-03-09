@@ -27,7 +27,8 @@ client = SuperETKAClient(
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
     """Главная: форма ввода VIN."""
-    return templates.TemplateResponse("index.html", {"request": request})
+    preset_vin = os.getenv("PRESET_VIN", "")
+    return templates.TemplateResponse("index.html", {"request": request, "preset_vin": preset_vin})
 
 
 @app.get("/vin/{vin}", response_class=HTMLResponse)
