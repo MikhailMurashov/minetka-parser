@@ -35,7 +35,6 @@
                 document.querySelectorAll('.translatable').forEach(function(el) {
                     if (el.dataset.original) {
                         el.textContent = el.dataset.original;
-                        el.removeAttribute('title');
                         el.classList.remove('translated');
                     }
                 });
@@ -73,7 +72,6 @@
                 data.translations.forEach(function(t, i) {
                     if (i < elements.length) {
                         elements[i].textContent = t;
-                        elements[i].setAttribute('title', elements[i].dataset.original);
                         elements[i].classList.add('translated');
                     }
                 });

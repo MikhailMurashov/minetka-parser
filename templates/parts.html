@@ -28,7 +28,7 @@
             {% for p in parts %}
             <tr class="{{ 'compatible' if p.compatible else '' }}">
                 <td>{{ p.position }}</td>
-                <td><code>{{ p.part_number }}</code></td>
+                <td><code class="copyable" onclick="copyArticle(this)" title="Скопировать">{{ p.part_number }}</code></td>
                 <td><span class="translatable">{{ p.description }}</span></td>
                 <td>{{ p.size }}</td>
                 <td>{{ p.quantity }}</td>
@@ -44,4 +44,25 @@
     </div>
     {% endif %}
 </div>
+
+<script>
+function copyArticle(el) {
+    var text = el.textContent.trim();
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+
+    el.classList.add('copied');
+    el.setAttribute('title', 'Скопировано!');
+    setTimeout(function() {
+        el.classList.remove('copied');
+        el.setAttribute('title', 'Скопировать');
+    }, 1000);
+}
+</script>
 {% endblock %}
