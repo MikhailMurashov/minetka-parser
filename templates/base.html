@@ -12,85 +12,12 @@
             <a href="/">MinETKA</a>
             {% block breadcrumbs %}{% endblock %}
         </nav>
-        {% block header_right %}
-        <button id="translate-toggle" class="header-btn" onclick="toggleTranslation()">
-            <span class="translate-label">Перевод</span>
-            <span class="translate-loader" style="display:none"></span>
-        </button>
-        {% endblock %}
+        {% block header_right %}{% endblock %}
     </header>
     <main>
         {% block content %}{% endblock %}
     </main>
     <script>
-    (function() {
-        var btn = document.getElementById('translate-toggle');
-        var label = btn.querySelector('.translate-label');
-        var loader = btn.querySelector('.translate-loader');
-        var isTranslated = false;
-
-        window.toggleTranslation = function() {
-            if (isTranslated) {
-                // Выключить перевод — восстановить оригиналы
-                document.querySelectorAll('.translatable').forEach(function(el) {
-                    if (el.dataset.original) {
-                        el.textContent = el.dataset.original;
-                        el.classList.remove('translated');
-                    }
-                });
-                btn.classList.remove('active');
-                isTranslated = false;
-                localStorage.setItem('translate', 'off');
-            } else {
-                // Включить перевод
-                loadTranslation();
-            }
-        };
-
-        function loadTranslation() {
-            var elements = document.querySelectorAll('.translatable');
-            if (elements.length === 0) return;
-
-            var texts = [];
-            elements.forEach(function(el) {
-                var original = el.dataset.original || el.textContent;
-                el.dataset.original = original;
-                texts.push(original);
-            });
-
-            // Показать лоадер
-            loader.style.display = '';
-            label.textContent = '...';
-
-            fetch('/api/translate', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({texts: texts})
-            })
-            .then(function(r) { return r.json(); })
-            .then(function(data) {
-                data.translations.forEach(function(t, i) {
-                    if (i < elements.length) {
-                        elements[i].textContent = t;
-                        elements[i].classList.add('translated');
-                    }
-                });
-                btn.classList.add('active');
-                isTranslated = true;
-                localStorage.setItem('translate', 'on');
-            })
-            .finally(function() {
-                loader.style.display = 'none';
-                label.textContent = 'Перевод';
-            });
-        }
-
-        // При загрузке — проверяем localStorage
-        if (localStorage.getItem('translate') === 'on') {
-            loadTranslation();
-        }
-    })();
-
     // Логика кнопки «Скрыть несовместимые»
     (function() {
         var compatRows = document.querySelectorAll('tr.compatible');

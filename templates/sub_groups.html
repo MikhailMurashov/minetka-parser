@@ -4,11 +4,11 @@
 {% block breadcrumbs %}
 <span class="sep">→</span> <a href="/vin/{{ vin }}">{{ vin }}</a>
 <span class="sep">→</span> <a href="/vin/{{ vin }}/groups">Группы</a>
-<span class="sep">→</span> <span class="translatable">{{ main_group_name }}</span>
+<span class="sep">→</span> <span>{{ main_group_name }}</span>
 {% endblock %}
 
 {% block content %}
-<h1><span class="translatable">{{ main_group_name }}</span></h1>
+<h1>{{ main_group_name }}</h1>
 <table>
     <thead>
         <tr>
@@ -23,7 +23,7 @@
         {% for sg in sub_groups %}
         <tr class="{{ sg.compat_class }}">
             <td><code>{{ sg.code }}</code></td>
-            <td><a href="/vin/{{ vin }}/groups/{{ main_gr }}/{{ sg.sub_gr_id }}"><span class="translatable">{{ sg.name }}</span></a></td>
+            <td><a href="/vin/{{ vin }}/groups/{{ main_gr }}/{{ sg.sub_gr_id }}">{{ sg.name }}</a></td>
             <td>{{ sg.size }}</td>
             <td>{{ sg.engine }}</td>
             <td>{{ "✓" if sg.compat_class else "" }}</td>

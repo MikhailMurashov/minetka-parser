@@ -22,7 +22,10 @@ class SuperETKAClient:
         self.email = email
         self.password = password
         self.session = requests.Session()
-        self.session.headers.update({"User-Agent": USER_AGENT})
+        self.session.headers.update({
+            "User-Agent": USER_AGENT,
+            "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+        })
         self._logged_in = False
         self._vehicle_pr_cache: dict[str, set[str]] = {}
 

@@ -4,14 +4,14 @@
 {% block breadcrumbs %}
 <span class="sep">→</span> <a href="/vin/{{ vin }}">{{ vin }}</a>
 <span class="sep">→</span> <a href="/vin/{{ vin }}/groups">Группы</a>
-<span class="sep">→</span> <a href="/vin/{{ vin }}/groups/{{ main_gr }}"><span class="translatable">{{ main_group_name }}</span></a>
-<span class="sep">→</span> <span class="translatable">{{ sub_group_name }}</span>
+<span class="sep">→</span> <a href="/vin/{{ vin }}/groups/{{ main_gr }}">{{ main_group_name }}</a>
+<span class="sep">→</span> <span>{{ sub_group_name }}</span>
 {% endblock %}
 
 {% block content %}
 <div class="parts-layout">
     <div class="parts-table-section">
-    <h1><span class="translatable">{{ sub_group_name }}</span></h1>
+    <h1>{{ sub_group_name }}</h1>
     <table>
         <thead>
             <tr>
@@ -29,7 +29,7 @@
             <tr class="{{ p.compat_class }}">
                 <td>{{ p.position }}</td>
                 <td><code class="copyable" onclick="copyArticle(this)" title="Скопировать">{{ p.part_number }}</code></td>
-                <td><span class="translatable">{{ p.description }}</span></td>
+                <td>{{ p.description }}</td>
                 <td>{{ p.size }}</td>
                 <td>{{ p.quantity }}</td>
                 <td>{{ p.pr_condition }}</td>

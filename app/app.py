@@ -11,7 +11,6 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from superetka_client import SuperETKAClient
-from translator import get_cache, translate
 
 load_dotenv()
 
@@ -135,20 +134,6 @@ async def parts(request: Request, vin: str, main_gr: str, sub_gr_id: str):
         "image_url": image_proxy_url,
     })
 
-
-@app.post("/api/translate")
-async def translate_texts(request: Request):
-    """Перевести список текстов EN → RU."""
-    data = await request.json()
-    texts = data.get("texts", [])
-    results = [translate(t) for t in texts]
-    return {"translations": results}
-
-
-@app.get("/translations")
-async def translations():
-    """Текущий кеш и словарь переводов."""
-    return {"active_cache": get_cache()}
 
 
 @app.get("/proxy/image")
