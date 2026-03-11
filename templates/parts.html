@@ -1,17 +1,17 @@
 {% extends "base.html" %}
-{% block title_suffix %} — {{ vin }} — Запчасти{% endblock %}
+{% block title_suffix %} — {{ vin }} — {{ sub_group_name }}{% endblock %}
 
 {% block breadcrumbs %}
 <span class="sep">→</span> <a href="/vin/{{ vin }}">{{ vin }}</a>
 <span class="sep">→</span> <a href="/vin/{{ vin }}/groups">Группы</a>
-<span class="sep">→</span> <a href="/vin/{{ vin }}/groups/{{ main_gr }}">Группа {{ main_gr }}</a>
-<span class="sep">→</span> <span>{{ sub_gr_id }}</span>
+<span class="sep">→</span> <a href="/vin/{{ vin }}/groups/{{ main_gr }}"><span class="translatable">{{ main_group_name }}</span></a>
+<span class="sep">→</span> <span class="translatable">{{ sub_group_name }}</span>
 {% endblock %}
 
 {% block content %}
-<h1>Запчасти</h1>
-
 <div class="parts-layout">
+    <div class="parts-table-section">
+    <h1><span class="translatable">{{ sub_group_name }}</span></h1>
     <table>
         <thead>
             <tr>
@@ -38,6 +38,7 @@
             {% endfor %}
         </tbody>
     </table>
+    </div>
     {% if image_url %}
     <div class="part-image">
         <img src="{{ image_url }}" alt="Схема узла" onclick="openViewer(this.src)" style="cursor:pointer" title="Открыть во весь экран">

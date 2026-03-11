@@ -61,6 +61,10 @@ async def sub_groups(request: Request, vin: str, main_gr: str):
     subs = client.get_sub_groups(vin, main_gr)
     vehicle_pr_codes = client.get_vehicle_pr_codes(vin)
 
+    # Название главной группы
+    main_groups = client.get_main_groups(vin)
+    main_group_name = next((g["name"] for g in main_groups if g["number"] == main_gr), main_gr)
+
     for sg in subs:
         sg["compat_class"] = check_compatibility(sg["engine"], sg["compatible"], vehicle_pr_codes)
 
@@ -68,6 +72,7 @@ async def sub_groups(request: Request, vin: str, main_gr: str):
         "request": request,
         "vin": vin,
         "main_gr": main_gr,
+        "main_group_name": main_group_name,
         "sub_groups": subs,
     })
 
@@ -105,6 +110,12 @@ async def parts(request: Request, vin: str, main_gr: str, sub_gr_id: str):
     data = client.get_parts(vin, main_gr, sub_gr_id)
     vehicle_pr_codes = client.get_vehicle_pr_codes(vin)
 
+    # Названия главной группы и подгруппы
+    main_groups = client.get_main_groups(vin)
+    main_group_name = next((g["name"] for g in main_groups if g["number"] == main_gr), main_gr)
+    sub_groups = client.get_sub_groups(vin, main_gr)
+    sub_group_name = next((sg["name"] for sg in sub_groups if sg["sub_gr_id"] == sub_gr_id), sub_gr_id)
+
     # Добавляем CSS-класс совместимости к каждой запчасти
     for part in data["parts"]:
         part["compat_class"] = check_compatibility(part["pr_condition"], part["compatible"], vehicle_pr_codes)
@@ -118,6 +129,8 @@ async def parts(request: Request, vin: str, main_gr: str, sub_gr_id: str):
         "vin": vin,
         "main_gr": main_gr,
         "sub_gr_id": sub_gr_id,
+        "main_group_name": main_group_name,
+        "sub_group_name": sub_group_name,
         "parts": data["parts"],
         "image_url": image_proxy_url,
     })

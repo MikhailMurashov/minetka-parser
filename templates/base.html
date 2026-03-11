@@ -96,7 +96,7 @@
         var compatRows = document.querySelectorAll('tr.compatible');
         if (compatRows.length === 0) return;
 
-        // Находим таблицу с совместимыми строками и вставляем кнопку перед ней
+        // Находим таблицу и h1, размещаем кнопку в одну строку с заголовком
         var table = compatRows[0].closest('table');
         var btn = document.createElement('button');
         btn.id = 'compat-toggle';
@@ -104,10 +104,16 @@
         btn.textContent = 'Скрыть несовместимые';
         btn.onclick = function() { toggleCompat(); };
 
-        var toolbar = document.createElement('div');
-        toolbar.className = 'table-toolbar';
-        toolbar.appendChild(btn);
-        table.parentNode.insertBefore(toolbar, table);
+        var h1 = document.querySelector('main h1');
+        if (h1) {
+            h1.classList.add('with-toolbar');
+            h1.appendChild(btn);
+        } else {
+            var toolbar = document.createElement('div');
+            toolbar.className = 'table-toolbar';
+            toolbar.appendChild(btn);
+            table.parentNode.insertBefore(toolbar, table);
+        }
 
         function applyCompat(hide) {
             table.querySelectorAll('tbody tr').forEach(function(tr) {
