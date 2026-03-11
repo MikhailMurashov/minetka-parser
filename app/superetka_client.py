@@ -162,7 +162,7 @@ class SuperETKAClient:
             if not a:
                 continue
 
-            name = a.get_text(strip=True)
+            name = a.decode_contents().strip()
             # Извлекаем subGr из href
             href = a.get("href", "")
             sub_gr_match = re.search(r"subGr=(\d+)", href)

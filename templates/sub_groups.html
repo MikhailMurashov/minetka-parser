@@ -23,7 +23,7 @@
         {% for sg in sub_groups %}
         <tr class="{{ sg.compat_class }}">
             <td><code>{{ sg.code }}</code></td>
-            <td><a href="/vin/{{ vin }}/groups/{{ main_gr }}/{{ sg.sub_gr_id }}">{{ sg.name }}</a></td>
+            <td><a href="/vin/{{ vin }}/groups/{{ main_gr }}/{{ sg.sub_gr_id }}">{{ sg.name | safe }}</a></td>
             <td>{{ sg.size }}</td>
             <td>{{ sg.engine }}</td>
             <td>{{ "✓" if sg.compat_class else "" }}</td>
