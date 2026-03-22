@@ -1,21 +1,27 @@
 {% extends "base.html" %}
-{% block title_suffix %} — {{ vin }} — Группы{% endblock %}
+{% block title_suffix %} — {{ vin }} — Запчасти{% endblock %}
 
 {% block breadcrumbs %}
 <span class="sep">→</span> <a href="/vin/{{ vin }}">{{ vin }}</a>
-<span class="sep">→</span> <span>Группы</span>
+<span class="sep">→</span> <span>Запчасти</span>
 {% endblock %}
 
 {% block content %}
-<h1>Группы запчастей</h1>
-<ul class="groups-list">
-    {% for g in groups %}
-    <li>
-        <a href="/vin/{{ vin }}/groups/{{ g.number }}">
-            <span class="group-number">{{ g.number }}</span>
-            <span class="group-name">{{ g.name }}</span>
-        </a>
-    </li>
-    {% endfor %}
-</ul>
+<h1>Запчасти</h1>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Название</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for g in groups %}
+        <tr>
+            <td>{{ g.number }}</td>
+            <td><a href="/vin/{{ vin }}/groups/{{ g.number }}">{{ g.name }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 {% endblock %}

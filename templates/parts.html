@@ -3,7 +3,7 @@
 
 {% block breadcrumbs %}
 <span class="sep">→</span> <a href="/vin/{{ vin }}">{{ vin }}</a>
-<span class="sep">→</span> <a href="/vin/{{ vin }}/groups">Группы</a>
+<span class="sep">→</span> <a href="/vin/{{ vin }}/groups">Запчасти</a>
 <span class="sep">→</span> <a href="/vin/{{ vin }}/groups/{{ main_gr }}">{{ main_group_name }}</a>
 <span class="sep">→</span> <span>{% if sub_group_code %}{{ sub_group_code }} {% endif %}{{ sub_group_name }}</span>
 {% endblock %}

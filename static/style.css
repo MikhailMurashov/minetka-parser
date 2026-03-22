@@ -285,6 +285,10 @@ code.copyable.copied {
     gap: 12px;
 }
 
+.groups-list li {
+    min-width: 0;
+}
+
 .groups-list li a {
     display: flex;
     align-items: center;
@@ -311,6 +315,8 @@ code.copyable.copied {
 
 .group-name {
     font-size: 16px;
+    overflow-wrap: break-word;
+    min-width: 0;
 }
 
 /* Макет запчастей: таблица + картинка */
