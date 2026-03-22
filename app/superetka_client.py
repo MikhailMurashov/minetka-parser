@@ -1,6 +1,7 @@
 """HTTP-клиент к WAP-интерфейсу superetka.com с парсингом HTML."""
 
 import re
+from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -207,7 +208,12 @@ class SuperETKAClient:
         img = soup.find("img")
         image_url = None
         if img and img.get("src"):
-            image_url = img["src"]
+            raw_url = img["src"]
+            parsed = urlparse(raw_url)
+            params = parse_qs(parsed.query, keep_blank_values=True)
+            params["zoom"] = ["2.2"]
+            new_query = urlencode({k: v[0] for k, v in params.items()})
+            image_url = urlunparse(parsed._replace(query=new_query))
 
         table = soup.find("table", attrs={"border": "1"})
         if not table:
@@ -247,13 +253,6 @@ class SuperETKAClient:
             })
 
         return {"image_url": image_url, "parts": parts}
-
-    def get_image_url(self, vin: str, main_gr: str, sub_gr_id: str, image_id: str) -> str:
-        """Формирует URL картинки узла для проксирования."""
-        return (
-            f"{WAP_URL}?cat=imageGen&marke=VW&mainGr={main_gr}"
-            f"&subGr={sub_gr_id}&image={image_id}&zoom=1&vin={vin}"
-        )
 
     def proxy_image(self, url: str) -> tuple[bytes, str]:
         """Проксирует картинку, возвращает (content, content_type)."""
