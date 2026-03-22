@@ -5,13 +5,13 @@
 <span class="sep">→</span> <a href="/vin/{{ vin }}">{{ vin }}</a>
 <span class="sep">→</span> <a href="/vin/{{ vin }}/groups">Группы</a>
 <span class="sep">→</span> <a href="/vin/{{ vin }}/groups/{{ main_gr }}">{{ main_group_name }}</a>
-<span class="sep">→</span> <span>{{ sub_group_name }}</span>
+<span class="sep">→</span> <span>{% if sub_group_code %}{{ sub_group_code }} {% endif %}{{ sub_group_name }}</span>
 {% endblock %}
 
 {% block content %}
 <div class="parts-layout">
     <div class="parts-table-section">
-    <h1>{{ sub_group_name }}</h1>
+    <h1>{% if sub_group_code %}{{ sub_group_code }} {% endif %}{{ sub_group_name }}</h1>
     <table>
         <thead>
             <tr>

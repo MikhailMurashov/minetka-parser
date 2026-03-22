@@ -111,9 +111,11 @@ async def parts(request: Request, vin: str, main_gr: str, sub_gr_id: str):
 
     # Названия главной группы и подгруппы
     main_groups = client.get_main_groups(vin)
-    main_group_name = next((g["name"] for g in main_groups if g["number"] == main_gr), main_gr)
+    main_group_name = next((g["name"] for g in main_groups if g["number"] == main_gr), main_gr).split("<br")[0]
     sub_groups = client.get_sub_groups(vin, main_gr)
-    sub_group_name = next((sg["name"] for sg in sub_groups if sg["sub_gr_id"] == sub_gr_id), sub_gr_id)
+    sub_group = next((sg for sg in sub_groups if sg["sub_gr_id"] == sub_gr_id), None)
+    sub_group_name = sub_group["name"].split("<br")[0] if sub_group else sub_gr_id
+    sub_group_code = sub_group["code"] if sub_group else ""
 
     # Добавляем CSS-класс совместимости к каждой запчасти
     for part in data["parts"]:
@@ -130,6 +132,7 @@ async def parts(request: Request, vin: str, main_gr: str, sub_gr_id: str):
         "sub_gr_id": sub_gr_id,
         "main_group_name": main_group_name,
         "sub_group_name": sub_group_name,
+        "sub_group_code": sub_group_code,
         "parts": data["parts"],
         "image_url": image_proxy_url,
     })
