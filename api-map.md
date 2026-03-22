@@ -2,7 +2,7 @@
 
 **Базовый URL:** `https://superetka.com`
 **Дата разведки:** 2026-03-08
-**Тестовый VIN:** `WVWZZZAUZJP580559` (Golf Variant 1.4 TSI, 2018)
+**Тестовый VIN:** `***`
 
 ---
 
@@ -136,19 +136,3 @@ PR-условие — 6-я ячейка `<td>` в строке таблицы:
 5. GET /etka/wap.php?cat=subGrs&mainGr=1&vin=<VIN>     → подгруппы
 6. GET /etka/wap.php?cat=details&mainGr=1&subGr=3696&vin=<VIN>  → запчасти + PR
 ```
-
----
-
-## Примеры реальных ответов
-
-См. файлы в папке `raw/`:
-- `raw/01_login_response.txt` — ответ логина
-- `raw/02_vin_home.html` — домашняя страница VIN
-- `raw/03_vehicle_info.html` — информация об авто + PR-коды
-- `raw/04_main_groups.html` — главные группы
-- `raw/05_sub_groups.html` — подгруппы (Engine)
-- `raw/06_parts_table.html` — таблица запчастей с PR-условиями
-- `raw/07_spare_details.html` — запчасти для ТО
-- `raw/08_spare_group.html` — конкретная группа ТО (свечи)
-- `raw/09_full_etka_mainGr.json` — AJAX: главные группы (JSON)
-- `raw/10_full_etka_subGr.html` — AJAX: узел с деталями (HTML)

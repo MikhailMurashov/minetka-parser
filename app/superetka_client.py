@@ -29,6 +29,8 @@ class SuperETKAClient:
         })
         self._logged_in = False
         self._vehicle_pr_cache: dict[str, set[str]] = {}
+        self._main_groups_cache: dict[str, list[dict]] = {}
+        self._sub_groups_cache: dict[tuple[str, str], list[dict]] = {}
 
     def _ensure_session(self):
         """Lazy login: авторизуемся при первом запросе, переиспользуем сессию."""
@@ -119,6 +121,8 @@ class SuperETKAClient:
 
         Возвращает: [{"number": "1", "name": "Engine", "url_number": "1"}, ...]
         """
+        if vin in self._main_groups_cache:
+            return self._main_groups_cache[vin]
         soup = self._get({"cat": "mainGrs", "vin": vin})
         groups = []
         for li in soup.find_all("li"):
@@ -133,6 +137,7 @@ class SuperETKAClient:
                     "number": match.group(1),
                     "name": match.group(2),
                 })
+        self._main_groups_cache[vin] = groups
         return groups
 
     def get_sub_groups(self, vin: str, main_gr: str) -> list[dict]:
@@ -147,6 +152,9 @@ class SuperETKAClient:
             "compatible": True
         }, ...]
         """
+        cache_key = (vin, main_gr)
+        if cache_key in self._sub_groups_cache:
+            return self._sub_groups_cache[cache_key]
         soup = self._get({"cat": "subGrs", "mainGr": main_gr, "vin": vin})
         table = soup.find("table", attrs={"border": "1"})
         if not table:
@@ -163,7 +171,7 @@ class SuperETKAClient:
             if not a:
                 continue
 
-            name = a.decode_contents().strip()
+            name = a.get_text(separator=" ", strip=True)
             # Извлекаем subGr из href
             href = a.get("href", "")
             sub_gr_match = re.search(r"subGr=(\d+)", href)
@@ -184,6 +192,7 @@ class SuperETKAClient:
                 "compatible": compatible,
             })
 
+        self._sub_groups_cache[cache_key] = sub_groups
         return sub_groups
 
     def get_parts(self, vin: str, main_gr: str, sub_gr_id: str) -> dict:

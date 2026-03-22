@@ -60,21 +60,14 @@
 <script>
 function copyArticle(el) {
     var text = el.textContent.trim();
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-
-    el.classList.add('copied');
-    el.setAttribute('title', 'Скопировано!');
-    setTimeout(function() {
-        el.classList.remove('copied');
-        el.setAttribute('title', 'Скопировать');
-    }, 1000);
+    navigator.clipboard.writeText(text).then(function() {
+        el.classList.add('copied');
+        el.setAttribute('title', 'Скопировано!');
+        setTimeout(function() {
+            el.classList.remove('copied');
+            el.setAttribute('title', 'Скопировать');
+        }, 1000);
+    });
 }
 
 // Полноэкранный просмотрщик с зумом и перетаскиванием
